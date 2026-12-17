@@ -1,0 +1,544 @@
+/* =========================================================
+   Portfolio - Internship Tasks 2 and 3
+   Colours are variables. Task 3 dark mode will only need to
+   change these values, not every rule.
+   ========================================================= */
+
+:root {
+  /* Brand colours (same family as the landing page) */
+  --navy-dark: #0b1a33;
+  --navy: #13284d;
+  --blue-light: #7cc4ff;
+  --blue-link: #1f5fa8;   /* darker blue so links stay readable on white */
+  --white: #ffffff;
+
+  /* Theme colours: these are the ones dark mode will swap */
+  --bg: #ffffff;
+  --bg-alt: #e8f4ff;
+  --card-bg: #ffffff;
+  --text: #1c2638;
+  --text-muted: #5a6680;
+  --heading: #0b1a33;
+  --border: #d4e3f5;
+
+  --radius: 12px;
+  --shadow: 0 6px 20px rgba(11, 26, 51, 0.12);
+  --header-height: 70px;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Stops the fixed header from covering section titles after a nav click */
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  background: var(--blue-light);
+  color: var(--navy-dark);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 12px 30px;
+  border: 2px solid var(--blue-light);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--white);
+  border-color: var(--white);
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+}
+
+/* ---------- Header ---------- */
+/* fixed = always on screen. Task 3 will change its colour on scroll */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: var(--navy-dark);
+  color: var(--white);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.header-inner {
+  height: var(--header-height);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.logo span {
+  color: var(--blue-light);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-weight: 500;
+  position: relative;
+  padding: 4px 0;
+}
+
+/* Underline that grows from the left on hover.
+   ::after adds a decorative line without extra HTML */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--blue-light);
+  transition: width 0.25s;
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+  width: 100%;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--header-height) + 40px) 0 60px;
+  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, #1f4f8a 100%);
+  color: var(--white);
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+}
+
+.avatar {
+  width: 220px;
+  height: 220px;
+  flex-shrink: 0; /* keeps it a circle when space is tight */
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-light), #3d8bd9);
+  color: var(--navy-dark);
+  font-size: 4.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 8px rgba(124, 196, 255, 0.2);
+  animation: float 4s ease-in-out infinite;
+}
+
+.hello {
+  color: var(--blue-light);
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.hero h1 {
+  font-size: 3.2rem;
+  line-height: 1.2;
+}
+
+.role {
+  font-size: 1.3rem;
+  margin: 8px 0 28px;
+  color: #e8f4ff;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* The hero text slides up and fades in once when the page loads */
+.hero-text {
+  animation: fadeUp 0.9s ease-out both;
+}
+
+/* ---------- Keyframe animations ---------- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* ---------- Shared section styles ---------- */
+.section {
+  padding: 90px 0;
+}
+
+.section-alt {
+  background: var(--bg-alt);
+}
+
+.section-title {
+  font-size: 2.2rem;
+  color: var(--heading);
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+/* Short light-blue bar under every section title */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin: 10px auto 0;
+  border-radius: 2px;
+  background: var(--blue-light);
+}
+
+/* ---------- About ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.about-text {
+  font-size: 1.1rem;
+}
+
+.skills-title {
+  color: var(--heading);
+  margin-bottom: 14px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skills li {
+  background: var(--navy-dark);
+  color: var(--white);
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.skills li:hover {
+  background: var(--blue-light);
+  color: var(--navy-dark);
+}
+
+/* ---------- Projects ---------- */
+/* auto-fit + minmax: each card is at least 300px wide; the browser fits as many
+   per row as it can. New cards need no extra CSS. */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.project-card {
+  background: var(--card-bg);
+  padding: 30px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-top: 4px solid var(--blue-light);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 30px rgba(11, 26, 51, 0.18);
+}
+
+.project-tag {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--blue-link);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.project-card h3 {
+  color: var(--heading);
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+.project-card > p {
+  color: var(--text-muted);
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.tech-list li {
+  font-size: 0.8rem;
+  padding: 4px 12px;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+/* margin-top: auto pushes the links to the bottom so cards line up */
+.project-links {
+  margin-top: auto;
+  display: flex;
+  gap: 20px;
+}
+
+.project-links a {
+  font-weight: 600;
+  color: var(--blue-link);
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.project-links a:hover,
+.project-links a:focus-visible {
+  border-color: var(--blue-link);
+}
+
+/* ---------- Contact ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 50px;
+}
+
+.contact-info p {
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+}
+
+.github-link {
+  font-weight: 600;
+  color: var(--blue-link);
+  text-decoration: underline;
+}
+
+.contact-form {
+  background: var(--card-bg);
+  padding: 30px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.form-note {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  background: var(--bg-alt);
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Clear focus ring so keyboard users can see where they are */
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--blue-link);
+  box-shadow: 0 0 0 3px rgba(124, 196, 255, 0.4);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--navy-dark);
+  color: #e8f4ff;
+  text-align: center;
+  padding: 24px 0;
+  font-size: 0.9rem;
+}
+
+/* ---------- Tablet (up to 900px) ---------- */
+@media (max-width: 900px) {
+  .hero-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 36px;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .avatar {
+    width: 170px;
+    height: 170px;
+    font-size: 3.4rem;
+  }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+/* ---------- Mobile (up to 600px) ---------- */
+@media (max-width: 600px) {
+  :root {
+    --header-height: 96px; /* taller header: logo and links are stacked */
+  }
+
+  /* Until Task 3 adds a menu button, the links sit under the logo */
+  .header-inner {
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .nav-links {
+    gap: 18px;
+    font-size: 0.95rem;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .role {
+    font-size: 1.1rem;
+  }
+
+  .avatar {
+    width: 140px;
+    height: 140px;
+    font-size: 2.8rem;
+  }
+
+  .section {
+    padding: 70px 0;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+  }
+
+  /* minmax(300px) could be wider than a 360px phone minus padding, so use one column */
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card,
+  .contact-form {
+    padding: 22px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+/* Some people get dizzy from movement and turn on "reduce motion" in their
+   phone or computer settings. Here we respect that choice. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

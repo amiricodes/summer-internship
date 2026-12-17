@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Amrit Jyoti Deka, BCA student and web designer.">
+  <title>Amrit Jyoti Deka | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER / NAVBAR ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">Amrit<span>.</span></a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <!-- Initials instead of a photo. role="img" + aria-label lets screen readers
+             announce it as a picture of the owner instead of reading "A J D" -->
+        <div class="avatar" role="img" aria-label="Initials of Amrit Jyoti Deka">AJD</div>
+
+        <div class="hero-text">
+          <p class="hello">Hi, I'm</p>
+          <h1>Amrit Jyoti Deka</h1>
+          <p class="role">BCA Student &amp; Web Designer</p>
+          <div class="hero-buttons">
+            <a href="#projects" class="btn">View My Work</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+
+        <div class="about-grid">
+          <p class="about-text">
+            I'm a 3rd-year BCA student at Gauhati Commerce College who enjoys building
+            clean, responsive websites. During my Web Designing internship at
+            Maincrafts Technology (July&ndash;August 2026), I built a landing page and a
+            personal portfolio. I work with HTML, CSS, JavaScript, C, C++ and Python.
+          </p>
+
+          <div>
+            <h3 class="skills-title">Skills</h3>
+            <!-- A list, because skills are a group of similar items -->
+            <ul class="skills">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>C</li>
+              <li>C++</li>
+              <li>Python</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <p class="project-tag">Internship Task 1, rebuilt December 2026</p>
+            <h3>StudyNest Landing Page</h3>
+            <p>
+              A responsive one-page website for a study planner app, with a gradient hero,
+              feature cards and hover effects.
+            </p>
+            <ul class="tech-list">
+              <li>HTML5</li>
+              <li>CSS3</li>
+            </ul>
+            <div class="project-links">
+              <a href="landing/index.html">Live Demo</a>
+              <a href="https://github.com/amiricodes/summer-internship/tree/main/landing">Source Code</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <p class="project-tag">Internship Tasks 2 and 3, rebuilt December 2026</p>
+            <h3>Personal Portfolio</h3>
+            <p>
+              This website. It has About, Projects and Contact sections, CSS animations,
+              and a layout that works on phones, tablets and desktops.
+            </p>
+            <ul class="tech-list">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/amiricodes/summer-internship">Source Code</a>
+            </div>
+          </article>
+
+          <!--
+            TO ADD A NEW PROJECT: copy one <article class="project-card"> ... </article>
+            block above, paste it here and change the text and links.
+            The grid places the new card automatically.
+          -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p>You can find my code and projects on GitHub.</p>
+            <a class="github-link" href="https://github.com/amiricodes">github.com/amiricodes</a>
+          </div>
+
+          <!-- Demo form: there is no server, so nothing is sent anywhere.
+               JavaScript validation is added in Task 3. -->
+          <form class="contact-form" action="#" method="post">
+            <p class="form-note">This is a demo form. Messages are not sent anywhere.</p>
+
+            <!-- Each label's "for" matches an input's "id", so clicking the label
+                 focuses the input and screen readers read the label aloud -->
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+
+            <button type="submit" class="btn">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Amrit Jyoti Deka. Rebuilt in December 2026 from my internship work.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
