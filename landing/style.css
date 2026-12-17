@@ -316,3 +316,19 @@ ul {
     justify-content: center;
   }
 }
+
+/* ---------- Reduced motion ---------- */
+/* Respects the "reduce motion" setting on the visitor's device,
+   same rule as the portfolio */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
