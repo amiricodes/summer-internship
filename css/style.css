@@ -20,10 +20,30 @@
   --text-muted: #5a6680;
   --heading: #0b1a33;
   --border: #d4e3f5;
+  --chip-bg: #0b1a33;
+  --error: #c62828;
+  --success: #1b7a3a;
 
   --radius: 12px;
   --shadow: 0 6px 20px rgba(11, 26, 51, 0.12);
   --header-height: 70px;
+}
+
+/* ---------- Dark mode ---------- */
+/* JavaScript adds class="dark" to <body>. Only the theme variables change,
+   so every rule that uses them updates automatically. */
+body.dark {
+  --bg: #0b1a33;
+  --bg-alt: #13284d;
+  --card-bg: #172f57;
+  --text: #e8f4ff;
+  --text-muted: #b6c4dc;
+  --heading: #ffffff;
+  --border: #2c4670;
+  --blue-link: #7cc4ff;
+  --chip-bg: #1f4f8a;
+  --error: #ff8a80;
+  --success: #7ee2a0;
 }
 
 /* ---------- Reset ---------- */
@@ -91,23 +111,73 @@ ul {
 }
 
 /* ---------- Header ---------- */
-/* fixed = always on screen. Task 3 will change its colour on scroll */
+/* fixed = always on screen. It starts see-through over the hero;
+   JavaScript adds .scrolled to give it a solid colour once you scroll. */
 .site-header {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 100;
-  background: var(--navy-dark);
+  background: transparent;
   color: var(--white);
   transition: background 0.3s, box-shadow 0.3s;
+}
+
+.site-header.scrolled {
+  background: var(--navy-dark);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 
 .header-inner {
   height: var(--header-height);
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 24px;
+}
+
+/* margin-left: auto pushes the nav and the theme button to the right */
+.header-inner nav {
+  margin-left: auto;
+}
+
+/* Hidden on desktop; the mobile media query shows it */
+.menu-toggle {
+  display: none;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  background: transparent;
+  border: 2px solid var(--blue-light);
+  border-radius: 8px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  font-size: 1.2rem;
+  color: var(--blue-light);
+  background: transparent;
+  border: 2px solid var(--blue-light);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.theme-toggle:hover,
+.menu-toggle:hover {
+  background: var(--blue-light);
+  color: var(--navy-dark);
+}
+
+/* Visible ring for keyboard users on both header buttons */
+.theme-toggle:focus-visible,
+.menu-toggle:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
 }
 
 .logo {
@@ -144,8 +214,14 @@ ul {
 }
 
 .nav-links a:hover::after,
-.nav-links a:focus-visible::after {
+.nav-links a:focus-visible::after,
+.nav-links a.active::after {
   width: 100%;
+}
+
+/* JavaScript adds .active to the link of the section on screen */
+.nav-links a.active {
+  color: var(--blue-light);
 }
 
 /* ---------- Hero ---------- */
@@ -282,7 +358,7 @@ ul {
 }
 
 .skills li {
-  background: var(--navy-dark);
+  background: var(--chip-bg);
   color: var(--white);
   padding: 8px 18px;
   border-radius: 50px;
@@ -428,6 +504,9 @@ ul {
   border: 2px solid var(--border);
   border-radius: 8px;
   transition: border-color 0.2s, box-shadow 0.2s;
+  /* When JavaScript focuses a field with an error, leave room for its label
+     below the fixed header */
+  scroll-margin-top: 40px;
 }
 
 /* Clear focus ring so keyboard users can see where they are */
@@ -442,6 +521,25 @@ ul {
   resize: vertical;
 }
 
+/* Red border on a field that failed the check (JavaScript sets aria-invalid) */
+.form-group [aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+/* Inline error text under each field; empty (and so invisible) until needed */
+.error {
+  color: var(--error);
+  font-size: 0.875rem;
+  margin-top: 4px;
+  min-height: 1.3em; /* keeps space reserved so the form doesn't jump */
+}
+
+.form-success {
+  color: var(--success);
+  font-weight: 500;
+  margin-top: 16px;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   background: var(--navy-dark);
@@ -449,6 +547,11 @@ ul {
   text-align: center;
   padding: 24px 0;
   font-size: 0.9rem;
+}
+
+/* In dark mode the page is also navy, so a thin line separates the footer */
+body.dark .site-footer {
+  border-top: 1px solid var(--border);
 }
 
 /* ---------- Tablet (up to 900px) ---------- */
@@ -478,20 +581,41 @@ ul {
 
 /* ---------- Mobile (up to 600px) ---------- */
 @media (max-width: 600px) {
-  :root {
-    --header-height: 96px; /* taller header: logo and links are stacked */
-  }
-
-  /* Until Task 3 adds a menu button, the links sit under the logo */
   .header-inner {
-    flex-direction: column;
-    justify-content: center;
-    gap: 6px;
+    gap: 12px;
   }
 
+  .menu-toggle {
+    display: block;
+  }
+
+  /* The links become a drop-down panel under the header.
+     display: none also removes them from the Tab order while closed. */
   .nav-links {
-    gap: 18px;
-    font-size: 0.95rem;
+    display: none;
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    background: var(--navy-dark);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  /* JavaScript adds .open when the menu button is pressed */
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 14px 5%;
+  }
+
+  /* In the panel, the active link is marked by colour only, not the underline */
+  .nav-links a::after {
+    display: none;
   }
 
   .hero h1 {
