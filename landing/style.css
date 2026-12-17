@@ -1,0 +1,318 @@
+/* =========================================================
+   StudyNest landing page - Internship Task 1
+   Colours live in variables so the whole theme can be
+   changed from one place.
+   ========================================================= */
+
+:root {
+  --navy-dark: #0b1a33;
+  --navy: #13284d;
+  --blue-light: #7cc4ff;
+  --blue-soft: #e8f4ff;
+  --white: #ffffff;
+  --text-dark: #1c2638;
+  --text-muted: #5a6680;
+  --radius: 12px;
+  --shadow: 0 6px 20px rgba(11, 26, 51, 0.12);
+}
+
+/* ---------- Reset ---------- */
+/* border-box makes padding count inside the width, so boxes don't overflow */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  color: var(--text-dark);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Keeps content from stretching too wide on big screens */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ---------- Header ---------- */
+/* sticky keeps the header visible while scrolling */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--navy-dark);
+  color: var(--white);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.logo span {
+  color: var(--blue-light);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-weight: 500;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+/* :focus-visible gives keyboard users the same feedback as mouse users */
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--blue-light);
+  border-color: var(--blue-light);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, #1f4f8a 100%);
+  color: var(--white);
+  padding: 120px 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3.2rem;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.tagline {
+  max-width: 600px;
+  margin: 0 auto 36px;
+  font-size: 1.1rem;
+  color: var(--blue-soft);
+}
+
+/* ---------- Button ---------- */
+.btn {
+  display: inline-block;
+  background: var(--blue-light);
+  color: var(--navy-dark);
+  font-weight: 600;
+  padding: 14px 34px;
+  border-radius: 50px;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--white);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(124, 196, 255, 0.4);
+}
+
+.btn-light {
+  background: var(--white);
+}
+
+.btn-light:hover,
+.btn-light:focus-visible {
+  background: var(--blue-light);
+}
+
+/* ---------- Features ---------- */
+.features {
+  padding: 90px 0;
+  background: var(--blue-soft);
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  color: var(--navy-dark);
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 50px;
+}
+
+/* 4 equal columns on desktop; media queries below drop this to 2, then 1 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: var(--white);
+  padding: 32px 24px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+  border-top: 4px solid transparent;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: var(--blue-light);
+}
+
+.card-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: var(--navy-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The SVG icons are drawn with lines (stroke), not filled shapes */
+.card-icon svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: var(--blue-light);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.card h3 {
+  color: var(--navy-dark);
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Contact / CTA ---------- */
+.contact {
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+  padding: 80px 0;
+}
+
+.contact h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.contact p {
+  color: var(--blue-soft);
+  margin-bottom: 30px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--navy-dark);
+  color: var(--blue-soft);
+  padding: 24px 0;
+  font-size: 0.9rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--blue-light);
+  text-decoration: underline;
+}
+
+/* ---------- Responsive: tablet (up to 900px) ---------- */
+@media (max-width: 900px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero h1 {
+    font-size: 2.6rem;
+  }
+}
+
+/* ---------- Responsive: mobile (up to 600px) ---------- */
+@media (max-width: 600px) {
+  /* Stack logo above the links so nothing gets squeezed */
+  .header-inner {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .hero {
+    padding: 80px 0;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .tagline {
+    font-size: 1rem;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title,
+  .contact h2 {
+    font-size: 1.6rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page scale properly on phones instead of showing a zoomed-out desktop view -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StudyNest - a simple study planner for college students. Internship Task 1 landing page.">
+  <title>StudyNest | Plan Smarter, Study Better</title>
+
+  <!-- Poppins font from Google Fonts. preconnect speeds up the font download -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER: brand name + navigation ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">Study<span>Nest</span></a>
+
+      <!-- aria-label tells screen readers what this navigation is for -->
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO: first thing visitors see ===== -->
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <h1>Plan smarter.<br>Study better.</h1>
+        <p class="tagline">
+          StudyNest keeps your timetable, notes and deadlines in one calm place,
+          so you spend less time organising and more time learning.
+        </p>
+        <a href="#contact" class="btn">Get Started Free</a>
+      </div>
+    </section>
+
+    <!-- ===== FEATURES: 4 cards ===== -->
+    <section class="features" id="about">
+      <div class="container">
+        <h2 class="section-title">Why students love StudyNest</h2>
+        <p class="section-subtitle">Everything you need for a stress-free semester.</p>
+
+        <div class="card-grid">
+          <!-- Each card is an <article> because it makes sense on its own -->
+          <article class="card">
+            <!-- Icons are decorative, so aria-hidden hides them from screen readers -->
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <h3>Smart Timetable</h3>
+            <p>Add your classes once and see your whole week at a glance.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h6"/></svg>
+            </div>
+            <h3>Organised Notes</h3>
+            <p>Keep notes for every subject sorted and easy to find before exams.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>
+            </div>
+            <h3>Deadline Reminders</h3>
+            <p>Get reminded about assignments and tests before they sneak up on you.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            </div>
+            <h3>Progress Tracking</h3>
+            <p>See how many hours you studied each week and stay motivated.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT / CALL TO ACTION ===== -->
+    <section class="contact" id="contact">
+      <div class="container contact-inner">
+        <h2>Ready to get organised?</h2>
+        <p>StudyNest is a demo product made for an internship project. There is no real sign-up.</p>
+        <a href="#home" class="btn btn-light">Back to Top</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 StudyNest. Internship Task 1 (demo page).</p>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <!-- Goes up one folder to the portfolio home page -->
+        <li><a href="../index.html">Portfolio</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>
